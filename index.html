@@ -1,49 +1,239 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <title>Barbearia LuxStyle</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script defer src="js/main.js"></script>
-</head>
-<body>
-  <header>
-    <img src="assets/logo.png" alt="Logo Barbearia" class="logo">
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="servicos.html">Serviços</a>
-      <a href="agendar.html">Agendar</a>
-      <a href="sobre.html">Sobre</a>
-      <a href="contacto.html">Contacto</a>
-      <span id="userNav"></span>
-    </nav>
-  </header>
-  <main>
-    <section class="hero">
-      <h1>Bem-vindo à Barbearia LuxStyle</h1>
-      <p>O melhor corte, barba e atendimento profissional.<br>Marca já o teu horário!</p>
-      <a href="agendar.html" class="btn">Agendar</a>
-    </section>
-    <section class="servicos">
-      <h2>Alguns dos nossos serviços</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Corte Homem</h3>
-          <p>Desde 12€</p>
-        </div>
-        <div class="card">
-          <h3>Barba</h3>
-          <p>Desde 8€</p>
-        </div>
-        <div class="card">
-          <h3>Combo Corte+Barba</h3>
-          <p>Desde 18€</p>
-        </div>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de Juros Compostos</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Simulador de Juros Compostos</h1>
+      <div class="header-actions">
+        <label class="theme-toggle">
+          <input type="checkbox" id="themeToggle" />
+          <span>Modo escuro</span>
+        </label>
+        <button id="resetBtn" class="btn btn-ghost" title="Limpar tudo">↺</button>
       </div>
-    </section>
-  </main>
-  <footer>
-    <p>© 2025 Barbearia LuxStyle. Todos os direitos reservados.</p>
-  </footer>
-</body>
+    </header>
+
+    <main class="container">
+      <section class="cards two-col">
+        <article class="card">
+          <h2>Cenário A</h2>
+          <form id="scenarioAForm" class="scenario-form">
+            <div class="field">
+              <label>Nome</label>
+              <input type="text" name="name" value="Cenário A" />
+            </div>
+            <div class="field">
+              <label>Capital inicial (R$)</label>
+              <input type="number" step="0.01" min="0" name="initial" value="10000" />
+            </div>
+            <div class="field">
+              <label>Aporte mensal (R$)</label>
+              <input type="number" step="0.01" min="0" name="monthly" value="500" />
+            </div>
+            <div class="field two">
+              <div>
+                <label>Juros anual (%)</label>
+                <input type="number" step="0.01" min="0" name="annualRate" value="12" />
+              </div>
+              <div>
+                <label>Inflação anual (%)</label>
+                <input type="number" step="0.01" min="0" name="annualInflation" value="4" />
+              </div>
+            </div>
+            <div class="field two">
+              <div>
+                <label>Imposto sobre lucro (%)</label>
+                <input type="number" step="0.01" min="0" name="taxRate" value="0" />
+              </div>
+              <div>
+                <label>Duração (anos)</label>
+                <input type="number" step="1" min="1" name="years" value="10" />
+              </div>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="adjustInflation" checked /> Ajustar valores por inflação
+            </label>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Cenário B</h2>
+          <form id="scenarioBForm" class="scenario-form">
+            <div class="field">
+              <label>Nome</label>
+              <input type="text" name="name" value="Cenário B" />
+            </div>
+            <div class="field">
+              <label>Capital inicial (R$)</label>
+              <input type="number" step="0.01" min="0" name="initial" value="10000" />
+            </div>
+            <div class="field">
+              <label>Aporte mensal (R$)</label>
+              <input type="number" step="0.01" min="0" name="monthly" value="500" />
+            </div>
+            <div class="field two">
+              <div>
+                <label>Juros anual (%)</label>
+                <input type="number" step="0.01" min="0" name="annualRate" value="10" />
+              </div>
+              <div>
+                <label>Inflação anual (%)</label>
+                <input type="number" step="0.01" min="0" name="annualInflation" value="4" />
+              </div>
+            </div>
+            <div class="field two">
+              <div>
+                <label>Imposto sobre lucro (%)</label>
+                <input type="number" step="0.01" min="0" name="taxRate" value="0" />
+              </div>
+              <div>
+                <label>Duração (anos)</label>
+                <input type="number" step="1" min="1" name="years" value="10" />
+              </div>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="adjustInflation" checked /> Ajustar valores por inflação
+            </label>
+          </form>
+        </article>
+      </section>
+
+      <section class="card actions">
+        <div class="actions-row">
+          <div class="group">
+            <button id="simulateBtn" class="btn btn-primary">Simular</button>
+            <select id="granularitySelect" class="select">
+              <option value="monthly">Mensal</option>
+              <option value="yearly">Anual</option>
+            </select>
+          </div>
+          <div class="group">
+            <button id="exportCsvBtn" class="btn">Exportar CSV</button>
+            <button id="saveBtn" class="btn">Salvar</button>
+            <button id="loadBtn" class="btn">Carregar</button>
+          </div>
+        </div>
+
+        <div class="goals">
+          <div>
+            <h3>Meta: aporte necessário</h3>
+            <div class="field three">
+              <div>
+                <label>Meta (R$)</label>
+                <input type="number" step="0.01" min="0" id="goalTargetAmount" value="1000000" />
+              </div>
+              <div>
+                <label>Anos</label>
+                <input type="number" step="1" min="1" id="goalYears" value="20" />
+              </div>
+              <div>
+                <label>Juros anual (%)</label>
+                <input type="number" step="0.01" min="0" id="goalAnnualRate" value="12" />
+              </div>
+            </div>
+            <label class="checkbox small">
+              <input type="checkbox" id="goalAdjustInflation" checked /> Considerar inflação (taxa anual)
+            </label>
+            <div class="field two">
+              <div>
+                <label>Inflação anual (%)</label>
+                <input type="number" step="0.01" min="0" id="goalAnnualInflation" value="4" />
+              </div>
+              <div>
+                <button id="calcRequiredContributionBtn" class="btn">Calcular aporte necessário</button>
+              </div>
+            </div>
+            <div class="result-line" id="requiredContributionResult"></div>
+          </div>
+
+          <div>
+            <h3>Meta: tempo necessário</h3>
+            <div class="field three">
+              <div>
+                <label>Meta (R$)</label>
+                <input type="number" step="0.01" min="0" id="timeTargetAmount" value="1000000" />
+              </div>
+              <div>
+                <label>Aporte mensal (R$)</label>
+                <input type="number" step="0.01" min="0" id="timeMonthlyContribution" value="1000" />
+              </div>
+              <div>
+                <label>Juros anual (%)</label>
+                <input type="number" step="0.01" min="0" id="timeAnnualRate" value="12" />
+              </div>
+            </div>
+            <label class="checkbox small">
+              <input type="checkbox" id="timeAdjustInflation" checked /> Considerar inflação (taxa anual)
+            </label>
+            <div class="field two">
+              <div>
+                <label>Inflação anual (%)</label>
+                <input type="number" step="0.01" min="0" id="timeAnnualInflation" value="4" />
+              </div>
+              <div>
+                <button id="calcRequiredTimeBtn" class="btn">Calcular tempo necessário</button>
+              </div>
+            </div>
+            <div class="result-line" id="requiredTimeResult"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cards two-col">
+        <article class="card">
+          <h3>Resumo</h3>
+          <div id="summary" class="summary"></div>
+        </article>
+        <article class="card">
+          <h3>Gráfico</h3>
+          <canvas id="resultsChart" height="140"></canvas>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="table-controls">
+          <div class="group">
+            <label>Exibir tabela do:</label>
+            <label class="radio"><input type="radio" name="tableScenario" value="A" checked /> Cenário A</label>
+            <label class="radio"><input type="radio" name="tableScenario" value="B" /> Cenário B</label>
+          </div>
+          <div class="group">
+            <label>Granularidade:</label>
+            <select id="tableGranularitySelect" class="select">
+              <option value="monthly">Mensal</option>
+              <option value="yearly">Anual</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Período</th>
+                <th>Aporte</th>
+                <th>Juros</th>
+                <th>Impostos</th>
+                <th>Saldo (nominal)</th>
+                <th>Saldo (real)</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Feito com ❤️ para simular e comparar cenários.</span>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
 </html>
